@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё видео - просмотр</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .video-section {
+            padding: 30px;
+            background: black;
+        }
+        
+        .video-wrapper {
+            background: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        video {
+            width: 100%;
+            display: block;
+        }
+        
+        .info-section {
+            padding: 30px;
+            background: white;
+        }
+        
+        .local-path {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .local-path strong {
+            color: #ff9800;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffecb5;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-icon {
+            font-size: 24px;
+        }
+        
+        .warning-text {
+            flex: 1;
+        }
+        
+        .warning-text h3 {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .button-group {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #2196F3;
+        }
+        
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .video-section {
+                padding: 15px;
+            }
+            
+            .info-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Моё видео</h1>
+            <p>Просмотр видео файла</p>
+        </div>
+        
+        <div class="video-section">
+            <div class="video-wrapper">
+                <video id="myVideo" controls>
+                    <source src="file:///C:/Users/kasht/OneDrive/Рабочий%20стол/video.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает тег video
+                </video>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="local-path">
+                <strong>📁 Полный путь к файлу:</strong><br>
+                C:\Users\kasht\OneDrive\Рабочий стол\video.mp4
+            </div>
+            
+            <div class="warning">
+                <div class="warning-icon">⚠️</div>
+                <div class="warning-text">
+                    <h3>Важное предупреждение!</h3>
+                    <p>Это видео доступно ТОЛЬКО на этом компьютере. Ссылка работает только с того же устройства, где находится файл. Другие пользователи НЕ смогут его увидеть.</p>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn" onclick="document.getElementById('myVideo').play()">▶ Воспроизвести</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('myVideo').pause()">⏸ Пауза</button>
+                <button class="btn" onclick="document.getElementById('myVideo').volume += 0.1">🔊 Громче</button>
+                <button class="btn" onclick="document.getElementById('myVideo').volume -= 0.1">🔉 Тише</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('myVideo').load()">🔄 Перезагрузить</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Проверка, загрузилось ли видео
+        const video = document.getElementById('myVideo');
+        video.onerror = function() {
+            alert('❌ Ошибка! Видео не найдено по пути:\nC:\\Users\\kasht\\OneDrive\\Рабочий стол\\video.mp4\n\nПроверьте, существует ли файл по этому адресу.');
+        };
+    </script>
+</body>
+</html>
